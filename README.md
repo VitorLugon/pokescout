@@ -39,3 +39,28 @@ The historical scouting workflow covers desktop and mobile web. Coverage reflect
 - [Operations and milestone walkthrough](docs/operations.md)
 - [Architecture](docs/architecture.md), [domain model](docs/domain-model.md) and [data sources](docs/data-sources.md)
 - [Catalog coverage and import procedure](docs/catalog-expansion.md) and [combined history](docs/combined-history.md)
+
+## Portfolio evidence
+
+PORT-01 recorded 69 offline and 36 fixture browser tests passing. PORT-02 recorded 43 integration tests passing on isolated PostgreSQL. A November import report records 8,392 new source rows across 12 event/division records. The totals count published rows and can include overlaps.
+
+Imported coverage depends on the source and selections. Decklists can be missing, public source records can overlap, and published archetypes describe historical entries.
+
+[Read the case study and screenshot inventory](docs/portfolio-case-study.md).
+
+![Mobile player search with synthetic matches](docs/portfolio-assets/mobile-search.png)
+
+## Portfolio architecture
+
+```mermaid
+flowchart LR
+  Sources[Limitless Labs and main site] --> Adapters[Bounded source adapters and cache]
+  Adapters --> CLI[Ingestion and reconciliation CLI]
+  CLI --> DB[(PostgreSQL via Prisma)]
+  UI[React and Vite mobile UI] --> API[Read-only Fastify API and Zod]
+  API --> Query[History, evidence and scouting services]
+  Query --> DB
+  Fixtures[Sanitized parser and synthetic UI fixtures] --> Checks[Offline, browser and isolated database checks]
+  Checks --> Adapters
+  Checks --> UI
+```
